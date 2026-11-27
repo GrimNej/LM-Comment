@@ -1,0 +1,31 @@
+{
+  "id": "D-01",
+  "area": "Security",
+  "title": "Keep the captured frame on the phone",
+  "chose": "In-memory capture, crop, and OCR on the device",
+  "over": [
+    {
+      "name": "Server-side OCR from an uploaded image",
+      "why": "The frame would leave the phone and could be stored."
+    }
+  ],
+  "because": "The product promise is that the app never uploads a screenshot, and the README and the agent rules both forbid it.",
+  "tradeoff": "The phone does the reading, so a slow device makes the first step longer.",
+  "reversibility": "hard",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "native"
+  ],
+  "refs": [
+    "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/ocr/OcrEngine.kt"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "README.md, Privacy by design",
+    "AGENTS.md, Never persist or upload a screenshot"
+  ],
+  "needsConfirm": true
+}

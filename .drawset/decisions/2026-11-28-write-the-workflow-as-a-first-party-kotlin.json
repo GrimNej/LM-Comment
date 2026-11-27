@@ -1,0 +1,32 @@
+{
+  "id": "D-03",
+  "area": "Architecture",
+  "title": "Write the workflow as a first-party Kotlin module",
+  "chose": "Kotlin and Jetpack Compose inside the Expo app",
+  "over": [
+    {
+      "name": "Build the whole workflow in React Native",
+      "why": "The capture and the overlay need the Android system APIs that the framework hides."
+    }
+  ],
+  "because": "The screen capture, the overlay, and the on-device OCR all need Android system access.",
+  "tradeoff": "The repository holds two languages and two build systems.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "native",
+    "app"
+  ],
+  "refs": [
+    "modules/lm-comment-android/app.plugin.js"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "README.md, Architecture table",
+    "modules/lm-comment-android/"
+  ],
+  "needsConfirm": true
+}

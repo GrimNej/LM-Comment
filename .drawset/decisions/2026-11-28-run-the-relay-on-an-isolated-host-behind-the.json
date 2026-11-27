@@ -1,0 +1,32 @@
+{
+  "id": "D-08",
+  "area": "Infra",
+  "title": "Run the relay on an isolated host behind the existing Caddy",
+  "chose": "A private systemd service bound to the Docker bridge",
+  "over": [
+    {
+      "name": "A managed serverless function",
+      "why": "The host already had Caddy and a Node runtime, and the rules forbid disturbing the other apps."
+    }
+  ],
+  "because": "The deployment target had to stay separate from the apps that already run on the host.",
+  "tradeoff": "The relay depends on one server and on the host's Caddy container.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "deploy",
+    "relay"
+  ],
+  "refs": [
+    "deploy/oracle-vps/README.md"
+  ],
+  "confidence": "medium",
+  "inferredFrom": [
+    "deploy/oracle-vps/README.md",
+    "deploy/oracle-vps/lm-comment-relay.service"
+  ],
+  "needsConfirm": true
+}

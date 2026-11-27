@@ -1,0 +1,32 @@
+{
+  "id": "D-06",
+  "area": "Security",
+  "title": "Use a shared demo token instead of accounts",
+  "chose": "A demo token sent in a request header",
+  "over": [
+    {
+      "name": "User accounts with sign-in",
+      "why": "The agent rules forbid accounts and databases, and the challenge scope is one demo."
+    }
+  ],
+  "because": "The rules forbid accounts and databases, and a judge must be able to start the app without signing in.",
+  "tradeoff": "Anyone with the token can spend the shared daily limit.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "relay",
+    "native"
+  ],
+  "refs": [
+    "apps/relay/src/app.ts"
+  ],
+  "confidence": "medium",
+  "inferredFrom": [
+    "AGENTS.md, Do not add accounts, databases",
+    "apps/relay/src/app.ts, tokenMatches"
+  ],
+  "needsConfirm": true
+}

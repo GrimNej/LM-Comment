@@ -1,0 +1,56 @@
+[
+  {
+    "id": "k-no-disk",
+    "claim": "The captured frame is never written to disk",
+    "file": "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/workflow/WorkflowViewModel.kt",
+    "anchor": "releaseWorkflowBitmap",
+    "components": [
+      "native"
+    ]
+  },
+  {
+    "id": "k-no-key",
+    "claim": "The mobile build reads only the public demo values",
+    "file": "apps/mobile/app.config.ts",
+    "anchor": "MOBILE_ENV_ALLOWLIST",
+    "components": [
+      "app"
+    ]
+  },
+  {
+    "id": "k-token",
+    "claim": "Every generation call compares the demo token",
+    "file": "apps/relay/src/app.ts",
+    "anchor": "tokenMatches",
+    "components": [
+      "relay"
+    ]
+  },
+  {
+    "id": "k-overlay",
+    "claim": "The lens runs as a special use service",
+    "file": "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/bubble/BubbleOverlayService.kt",
+    "anchor": "startForeground(",
+    "components": [
+      "bubble"
+    ]
+  },
+  {
+    "id": "k-copy",
+    "claim": "The workflow ends with a copy to the clipboard",
+    "file": "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/workflow/CaptureWorkflowActivity.kt",
+    "anchor": "copyResult(optionId: String)",
+    "components": [
+      "native"
+    ]
+  },
+  {
+    "id": "k-redact",
+    "claim": "The relay logs redact the request and the reply",
+    "file": "apps/relay/src/app.ts",
+    "anchor": "redact",
+    "components": [
+      "relay"
+    ]
+  }
+]

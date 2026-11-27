@@ -1,0 +1,32 @@
+{
+  "id": "D-05",
+  "area": "Product",
+  "title": "Offer several reply options to compare",
+  "chose": "One to three example replies with a chosen tone",
+  "over": [
+    {
+      "name": "A single best reply",
+      "why": "One answer gives the learner nothing to compare and nothing to rewrite."
+    }
+  ],
+  "because": "The learning goal is to compare examples and then rewrite one in the learner's own voice.",
+  "tradeoff": "Three options cost more model tokens than one.",
+  "reversibility": "easy",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "native",
+    "relay"
+  ],
+  "refs": [
+    "apps/relay/src/contracts.ts"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "README.md, The learning loop",
+    "apps/relay/src/contracts.ts, optionCount"
+  ],
+  "needsConfirm": true
+}

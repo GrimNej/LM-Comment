@@ -1,0 +1,20 @@
+{
+  "drawset": 1,
+  "project": {
+    "id": "lm-comment",
+    "name": "LM-Comment",
+    "tagline": "Turn a post you want to answer into a short writing exercise.",
+    "summary": "LM-Comment is an Android app that helps a learner practise how to write a reply. The learner crops a post on the screen, checks the text the phone reads on the device, compares up to three example replies, rewrites one, and copies it to the clipboard. The app keeps the captured frame on the phone and sends only the reviewed text to a Fastify relay, and the relay calls Groq. There are no accounts and no database.",
+    "drawsetSince": "2026-11-28"
+  },
+  "settings": {
+    "brief": true,
+    "nudge": {
+      "enabled": true,
+      "threshold": 4
+    },
+    "build": {
+      "browserCheck": "on-demand"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "id": "capture-to-copy",
+  "title": "Capture a post and write a reply",
+  "summary": "The learner taps the lens, checks the text on the phone, gets reply options from the relay, and copies the one they rewrote.",
+  "participants": [
+    {
+      "id": "learner",
+      "label": "Learner",
+      "type": "external"
+    },
+    {
+      "id": "app",
+      "label": "Mobile app",
+      "type": "frontend"
+    },
+    {
+      "id": "bubble",
+      "label": "Floating lens",
+      "type": "frontend"
+    },
+    {
+      "id": "native",
+      "label": "Capture workflow",
+      "type": "frontend"
+    },
+    {
+      "id": "relay",
+      "label": "Generation relay",
+      "type": "backend"
+    },
+    {
+      "id": "groq",
+      "label": "Groq",
+      "type": "external"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Capture",
+      "steps": [
+        {
+          "from": "learner",
+          "to": "app",
+          "label": "Start the bubble"
+        },
+        {
+          "from": "app",
+          "to": "bubble",
+          "label": "Show the lens"
+        },
+        {
+          "from": "learner",
+          "to": "bubble",
+          "label": "Tap the lens"
+        },
+        {
+          "from": "bubble",
+          "to": "native",
+          "label": "Open the workflow"
+        },
+        {
+          "from": "native",
+          "to": "native",
+          "label": "Take one frame"
+        },
+        {
+          "from": "learner",
+          "to": "native",
+          "label": "Crop the post"
+        }
+      ]
+    },
+    {
+      "label": "Review",
+      "steps": [
+        {
+          "from": "native",
+          "to": "native",
+          "label": "Read the text on device"
+        },
+        {
+          "from": "learner",
+          "to": "native",
+          "label": "Correct the text"
+        },
+        {
+          "from": "learner",
+          "to": "native",
+          "label": "Pick a tone"
+        }
+      ]
+    },
+    {
+      "label": "Generate",
+      "steps": [
+        {
+          "from": "native",
+          "to": "relay",
+          "label": "Send the reviewed text"
+        },
+        {
+          "from": "relay",
+          "to": "groq",
+          "label": "Ask for the options"
+        },
+        {
+          "from": "groq",
+          "to": "relay",
+          "label": "Return the options"
+        },
+        {
+          "from": "relay",
+          "to": "native",
+          "label": "Return checked options"
+        }
+      ]
+    },
+    {
+      "label": "Rewrite and copy",
+      "steps": [
+        {
+          "from": "native",
+          "to": "learner",
+          "label": "Show the options"
+        },
+        {
+          "from": "learner",
+          "to": "native",
+          "label": "Rewrite one"
+        },
+        {
+          "from": "native",
+          "to": "learner",
+          "label": "Copy to clipboard"
+        }
+      ]
+    }
+  ]
+}

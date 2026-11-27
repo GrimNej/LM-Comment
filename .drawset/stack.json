@@ -1,0 +1,38 @@
+[
+  {
+    "id": "expo",
+    "why": "Expo gives one config for the app shell, the Android build, and the release file.",
+    "alternatives": [
+      "Bare React Native",
+      "Flutter"
+    ],
+    "component": "app"
+  },
+  {
+    "id": "fastify",
+    "why": "Fastify checks the request shape and gives stable error codes in one place.",
+    "alternatives": [
+      "Express",
+      "NestJS"
+    ],
+    "component": "relay"
+  },
+  {
+    "id": "zod",
+    "why": "Zod checks the request and the model answer with one schema definition for both.",
+    "alternatives": [
+      "Manual validation",
+      "JSON Schema only"
+    ],
+    "component": "relay"
+  },
+  {
+    "id": "groq",
+    "why": "Groq runs the model behind a JSON schema, so the relay receives the options in a fixed shape.",
+    "alternatives": [
+      "A hosted OpenAI endpoint",
+      "A model on the phone"
+    ],
+    "component": "groq"
+  }
+]

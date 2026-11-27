@@ -1,0 +1,40 @@
+[
+  {
+    "id": "Q-1",
+    "question": "Why is the model pinned to gpt-oss-120b?",
+    "context": "The config only accepts one model name, and no file records the reason.",
+    "options": [
+      "The judged demo must look the same every run",
+      "It was the cheapest model that met the quality bar"
+    ],
+    "decision": "D-04"
+  },
+  {
+    "id": "Q-2",
+    "question": "Why does the demo token travel inside the release file?",
+    "context": "The rules forbid accounts and databases, so a shared token was the only gate.",
+    "options": [
+      "A temporary challenge gate",
+      "A permanent gate for the judges"
+    ],
+    "decision": "D-06"
+  },
+  {
+    "id": "Q-3",
+    "question": "What happens to the relay after the challenge ends?",
+    "context": "The deployment targets one VPS that the project does not share with other apps.",
+    "options": [
+      "Keep the host running",
+      "Shut the relay down after the challenge"
+    ]
+  },
+  {
+    "id": "Q-4",
+    "question": "Will the app reach a store, or stay a signed release file?",
+    "context": "The build uses a dedicated hackathon signing certificate and the README links a signed APK.",
+    "options": [
+      "A store release after the challenge",
+      "A signed APK only"
+    ]
+  }
+]

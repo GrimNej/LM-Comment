@@ -1,0 +1,69 @@
+{
+  "id": "demo-setup",
+  "title": "Prepare the phone for the demo",
+  "summary": "Before the demo the learner grants the permissions and checks the relay, so the workflow starts without a surprise.",
+  "participants": [
+    {
+      "id": "learner",
+      "label": "Learner",
+      "type": "external"
+    },
+    {
+      "id": "app",
+      "label": "Mobile app",
+      "type": "frontend"
+    },
+    {
+      "id": "native",
+      "label": "Capture workflow",
+      "type": "frontend"
+    },
+    {
+      "id": "relay",
+      "label": "Generation relay",
+      "type": "backend"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Permissions",
+      "steps": [
+        {
+          "from": "app",
+          "to": "native",
+          "label": "Request overlay permission"
+        },
+        {
+          "from": "learner",
+          "to": "native",
+          "label": "Grant them"
+        }
+      ]
+    },
+    {
+      "label": "Connection",
+      "steps": [
+        {
+          "from": "app",
+          "to": "native",
+          "label": "Read readiness"
+        },
+        {
+          "from": "native",
+          "to": "relay",
+          "label": "Health check"
+        },
+        {
+          "from": "relay",
+          "to": "native",
+          "label": "Relay is healthy"
+        },
+        {
+          "from": "app",
+          "to": "learner",
+          "label": "Show ready"
+        }
+      ]
+    }
+  ]
+}

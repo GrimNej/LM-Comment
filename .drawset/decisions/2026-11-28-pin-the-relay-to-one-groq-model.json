@@ -1,0 +1,32 @@
+{
+  "id": "D-04",
+  "area": "AI",
+  "title": "Pin the relay to one Groq model",
+  "chose": "openai/gpt-oss-120b pinned in the relay config",
+  "over": [
+    {
+      "name": "A configurable list of models",
+      "why": "A model change during the judged demo would change the answers the judges see."
+    }
+  ],
+  "because": "The pinned model keeps the demo answers the same on every run.",
+  "tradeoff": "A better model cannot be tried without a code change.",
+  "reversibility": "easy",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "relay",
+    "groq"
+  ],
+  "refs": [
+    "apps/relay/src/config.ts"
+  ],
+  "confidence": "medium",
+  "inferredFrom": [
+    "apps/relay/src/config.ts, FIXED_GROQ_MODEL",
+    "README.md, Groq badge"
+  ],
+  "needsConfirm": true
+}

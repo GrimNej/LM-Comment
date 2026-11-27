@@ -1,0 +1,504 @@
+{
+  "components": [
+    {
+      "id": "gates",
+      "place": [
+        0,
+        1
+      ],
+      "label": "Quality gates",
+      "sublabel": "Node scripts",
+      "type": "security",
+      "does": "Checks the repository before a release. The scripts fail the build when a provider key appears, when a forbidden Android permission appears, or when old names and off-brand wording appear.",
+      "files": [
+        "scripts/"
+      ],
+      "inside": [
+        {
+          "id": "gates-secrets",
+          "label": "Secret scan",
+          "does": "Fails the build when a Groq key or a private key appears in the tree.",
+          "files": [
+            "scripts/check-secrets.mjs"
+          ]
+        },
+        {
+          "id": "gates-scope",
+          "label": "Scope check",
+          "does": "Checks the package scripts and the Android permissions stay inside the allowed set.",
+          "files": [
+            "scripts/check-scope.mjs"
+          ]
+        },
+        {
+          "id": "gates-copy",
+          "label": "Naming and copy checks",
+          "does": "Keeps old product names and off-brand wording out of the product and the README.",
+          "files": [
+            "scripts/check-naming.mjs",
+            "scripts/check-copy-style.mjs"
+          ]
+        },
+        {
+          "id": "gates-evidence",
+          "label": "Evidence collector",
+          "does": "Runs the checks and the tests, then writes the results to the evidence file.",
+          "files": [
+            "scripts/collect-evidence.mjs",
+            "scripts/validate-quality-set.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "place": [
+        1,
+        1
+      ],
+      "label": "Mobile app",
+      "sublabel": "Expo 57 and React Native",
+      "type": "frontend",
+      "does": "Shows the home screen, the setup steps, the sample posts, the diagnostics, and the settings. It starts and stops the floating bubble and it sends the demo settings to the phone.",
+      "files": [
+        "apps/mobile/src/",
+        "apps/mobile/app.config.ts"
+      ],
+      "inside": [
+        {
+          "id": "app-home",
+          "label": "Home screen",
+          "does": "Shows the setup status, the sample posts, and the button that starts the bubble.",
+          "files": [
+            "apps/mobile/src/app/index.tsx"
+          ]
+        },
+        {
+          "id": "app-setup",
+          "label": "Setup screen",
+          "does": "Asks for the overlay permission, the notification permission, and the relay settings.",
+          "files": [
+            "apps/mobile/src/app/setup.tsx"
+          ]
+        },
+        {
+          "id": "app-settings",
+          "label": "Settings and diagnostics",
+          "does": "Shows the relay health, the safe error codes, and the theme choice.",
+          "files": [
+            "apps/mobile/src/app/settings.tsx",
+            "apps/mobile/src/app/diagnostics.tsx"
+          ]
+        },
+        {
+          "id": "app-ui",
+          "label": "Shared UI",
+          "does": "Holds the buttons, the cards, the colors, and the light and dark theme.",
+          "files": [
+            "apps/mobile/src/ui/"
+          ]
+        },
+        {
+          "id": "app-demo-config",
+          "label": "Demo bootstrap",
+          "does": "Passes the relay address and the demo token from the build to the phone.",
+          "files": [
+            "apps/mobile/src/lib/demo-configuration.ts",
+            "apps/mobile/app.config.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bubble",
+      "place": [
+        1,
+        2
+      ],
+      "label": "Floating lens",
+      "sublabel": "Android overlay service",
+      "type": "frontend",
+      "does": "Shows a small lens that floats above other apps. The learner taps it to start a capture, and the lens stays hidden until the learner opens it.",
+      "files": [
+        "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/bubble/"
+      ],
+      "inside": [
+        {
+          "id": "bubble-service",
+          "label": "Bubble overlay service",
+          "does": "Runs the lens on top of other apps and keeps it alive while it is active.",
+          "files": [
+            "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/bubble/BubbleOverlayService.kt"
+          ]
+        },
+        {
+          "id": "bubble-window",
+          "label": "Bubble window",
+          "does": "Draws the lens, anchors it to the screen edge, and moves it when the learner drags it.",
+          "files": [
+            "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/bubble/BubbleWindow.kt",
+            "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/bubble/BubbleAnchor.kt",
+            "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/bubble/BubbleGlyphGeometry.kt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "native",
+      "place": [
+        1,
+        3
+      ],
+      "label": "Capture workflow",
+      "sublabel": "Kotlin and Jetpack Compose",
+      "type": "frontend",
+      "does": "Runs the exercise on the phone. It captures one frame, crops it, reads the text on the device, shows the reply options, and copies the chosen reply to the clipboard.",
+      "files": [
+        "modules/lm-comment-android/"
+      ],
+      "inside": [
+        {
+          "id": "native-capture",
+          "label": "One-shot capture",
+          "does": "Takes a single screen frame through MediaProjection and frees the resources right after.",
+          "files": [
+            "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/capture/"
+          ]
+        },
+        {
+          "id": "native-crop",
+          "label": "Crop editor",
+          "does": "Lets the learner frame the part of the post that they want to answer.",
+          "files": [
+            "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/crop/"
+          ]
+        },
+        {
+          "id": "native-ocr",
+          "label": "On-device OCR",
+          "does": "Reads the text from the cropped frame with the bundled ML Kit model.",
+          "files": [
+            "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/ocr/"
+          ]
+        },
+        {
+          "id": "native-workflow",
+          "label": "Workflow screen",
+          "does": "Runs the capture, review, compare, and copy steps in one activity.",
+          "files": [
+            "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/workflow/CaptureWorkflowActivity.kt",
+            "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/workflow/WorkflowScreen.kt"
+          ]
+        },
+        {
+          "id": "native-state",
+          "label": "Workflow state",
+          "does": "Holds the captured frame, the reviewed text, and the current step of the exercise.",
+          "files": [
+            "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/workflow/WorkflowViewModel.kt",
+            "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/workflow/WorkflowState.kt"
+          ]
+        },
+        {
+          "id": "native-relay",
+          "label": "Relay client",
+          "does": "Sends the reviewed text to the relay and reads the reply options back.",
+          "files": [
+            "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/relay/"
+          ]
+        },
+        {
+          "id": "native-bridge",
+          "label": "Expo native bridge",
+          "does": "Connects the Expo app to the Kotlin module and the plugin that adds it to the build.",
+          "files": [
+            "modules/lm-comment-android/src/",
+            "modules/lm-comment-android/app.plugin.js",
+            "modules/lm-comment-android/plugin/index.js"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relay",
+      "place": [
+        1,
+        4
+      ],
+      "label": "Generation relay",
+      "sublabel": "Fastify and Groq",
+      "type": "backend",
+      "does": "Answers the generation calls from the phone. It checks the demo token, applies the request limits, holds the Groq key, and returns stable error codes.",
+      "files": [
+        "apps/relay/"
+      ],
+      "inside": [
+        {
+          "id": "relay-server",
+          "label": "Relay server",
+          "does": "Accepts the generation call, checks the token, and applies the timeouts and the limits.",
+          "files": [
+            "apps/relay/src/app.ts",
+            "apps/relay/src/server.ts"
+          ]
+        },
+        {
+          "id": "relay-contract",
+          "label": "Request and error contract",
+          "does": "Checks the shape of the request and gives every failure a stable code and a plain message.",
+          "files": [
+            "apps/relay/src/contracts.ts",
+            "apps/relay/src/errors.ts"
+          ]
+        },
+        {
+          "id": "relay-prompts",
+          "label": "Prompt builder",
+          "does": "Frames the reviewed text as untrusted context and asks for the chosen number of replies.",
+          "files": [
+            "apps/relay/src/prompts.ts"
+          ]
+        },
+        {
+          "id": "relay-generation",
+          "label": "Generation and repair",
+          "does": "Validates the model answer and asks the model once for a fix when the answer fails.",
+          "files": [
+            "apps/relay/src/generation.ts"
+          ]
+        },
+        {
+          "id": "relay-provider",
+          "label": "Groq provider",
+          "does": "Calls Groq with the pinned model and a JSON schema for the reply options.",
+          "files": [
+            "apps/relay/src/groq-provider.ts"
+          ]
+        },
+        {
+          "id": "relay-limits",
+          "label": "Rate limits",
+          "does": "Caps the requests per minute and per day for each demo token.",
+          "files": [
+            "apps/relay/src/rate-limit.ts",
+            "apps/relay/src/config.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "groq",
+      "place": [
+        1,
+        5
+      ],
+      "label": "Groq",
+      "sublabel": "Model provider",
+      "type": "external",
+      "does": "Runs the language model that writes the reply options. The relay calls it, and the phone never talks to it directly."
+    },
+    {
+      "id": "demo",
+      "place": [
+        2,
+        1
+      ],
+      "label": "Demo material",
+      "sublabel": "Fixtures and rehearsal",
+      "type": "external",
+      "does": "Holds the invented posts the learner practises on, the cases a reviewer scores, and the script the presenter reads.",
+      "files": [
+        "demo/"
+      ],
+      "inside": [
+        {
+          "id": "demo-posts",
+          "label": "Fictional posts",
+          "does": "Holds the invented social post, work message, and technical thread.",
+          "files": [
+            "demo/fixtures.json",
+            "demo/synthetic-post.html"
+          ]
+        },
+        {
+          "id": "demo-quality",
+          "label": "Quality set",
+          "does": "Lists the thirty cases a human reviewer scores for tone and length.",
+          "files": [
+            "demo/quality-set.json",
+            "demo/quality-evaluation.md"
+          ]
+        },
+        {
+          "id": "demo-script",
+          "label": "Rehearsal script",
+          "does": "Writes what the presenter says and which screen shows each point.",
+          "files": [
+            "demo/presentation-script.md",
+            "demo/prometheus-video-cue-sheet.md",
+            "demo/rehearsal-checklist.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contracts",
+      "place": [
+        2,
+        3
+      ],
+      "label": "Shared contracts",
+      "sublabel": "JSON schemas and fixtures",
+      "type": "backend",
+      "does": "Describes the fields that the phone sends and the fields that the relay returns. The same shapes are used in the tests.",
+      "files": [
+        "contracts/"
+      ],
+      "inside": [
+        {
+          "id": "contracts-request",
+          "label": "Request schema",
+          "does": "Lists the text, the tone, the instruction, and the option count that the phone sends.",
+          "files": [
+            "contracts/generation-request.schema.json"
+          ]
+        },
+        {
+          "id": "contracts-response",
+          "label": "Response schema",
+          "does": "Lists the request id and the reply options that the relay returns.",
+          "files": [
+            "contracts/generation-response.schema.json"
+          ]
+        },
+        {
+          "id": "contracts-fixtures",
+          "label": "Contract fixtures",
+          "does": "Holds one valid request, one valid response, and one error body for the tests.",
+          "files": [
+            "contracts/fixtures/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deploy",
+      "place": [
+        2,
+        4
+      ],
+      "label": "Relay hosting",
+      "sublabel": "Oracle VPS and Caddy",
+      "type": "cloud",
+      "does": "Runs the relay on a server that the project does not share with other apps. The service is sandboxed, the secrets stay on the host, and Caddy ends the HTTPS.",
+      "files": [
+        "deploy/oracle-vps/"
+      ],
+      "inside": [
+        {
+          "id": "deploy-service",
+          "label": "Systemd service",
+          "does": "Runs the relay as a sandboxed service with a memory cap and a CPU quota.",
+          "files": [
+            "deploy/oracle-vps/lm-comment-relay.service"
+          ]
+        },
+        {
+          "id": "deploy-caddy",
+          "label": "Caddy route",
+          "does": "Ends the HTTPS for the public host name and forwards the traffic to the relay.",
+          "files": [
+            "deploy/oracle-vps/Caddyfile.snippet"
+          ]
+        },
+        {
+          "id": "deploy-env",
+          "label": "Host environment",
+          "does": "Holds the server key and the demo token in a file that only the root user can read.",
+          "files": [
+            "deploy/oracle-vps/relay.env.example"
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "c-app-bubble",
+      "from": "app",
+      "to": "bubble",
+      "label": "Start and stop bubble",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-bubble-native",
+      "from": "bubble",
+      "to": "native",
+      "label": "Tap the lens",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-native-relay",
+      "from": "native",
+      "to": "relay",
+      "label": "Reviewed text to relay",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-relay-groq",
+      "from": "relay",
+      "to": "groq",
+      "label": "Model call",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-app-native",
+      "from": "app",
+      "to": "native",
+      "label": "Demo settings",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-contracts-native",
+      "from": "contracts",
+      "to": "native",
+      "label": "Same shapes",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-contracts-relay",
+      "from": "contracts",
+      "to": "relay",
+      "label": "Same shapes",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-demo-app",
+      "from": "demo",
+      "to": "app",
+      "label": "Sample posts",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-deploy-relay",
+      "from": "deploy",
+      "to": "relay",
+      "label": "Runs the relay",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-gates-relay",
+      "from": "gates",
+      "to": "relay",
+      "label": "Secret scan",
+      "variant": "security"
+    },
+    {
+      "id": "c-gates-app",
+      "from": "gates",
+      "to": "app",
+      "label": "Copy and naming",
+      "variant": "security"
+    }
+  ]
+}

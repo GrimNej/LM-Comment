@@ -1,0 +1,96 @@
+{
+  "summary": "",
+  "items": [
+    {
+      "id": "S-1",
+      "title": "The captured frame never leaves the phone",
+      "detail": "The frame stays in memory and the OCR runs on the device, so no screenshot is uploaded.",
+      "status": "ok",
+      "components": [
+        "native"
+      ],
+      "refs": [
+        "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/ocr/OcrEngine.kt"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-2",
+      "title": "The Groq key stays on the relay host",
+      "detail": "Only the relay holds the provider key, and the mobile config reads only the public demo values.",
+      "status": "ok",
+      "components": [
+        "relay",
+        "app"
+      ],
+      "refs": [
+        "apps/mobile/app.config.ts"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-3",
+      "title": "Every generation call checks the demo token",
+      "detail": "The relay compares the token header in constant time and refuses the call when it does not match.",
+      "status": "ok",
+      "components": [
+        "relay"
+      ],
+      "refs": [
+        "apps/relay/src/app.ts"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-4",
+      "title": "The app never posts a reply",
+      "detail": "The last step copies the chosen reply to the clipboard, and the app has no way to post.",
+      "status": "ok",
+      "components": [
+        "native"
+      ],
+      "refs": [
+        "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/workflow/CaptureWorkflowActivity.kt"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-5",
+      "title": "Only the compact lens draws over other apps",
+      "detail": "The lens runs as a special use service and the capture runs as a media projection service, and the rest of the flow runs as a normal activity.",
+      "status": "ok",
+      "components": [
+        "bubble",
+        "native"
+      ],
+      "refs": [
+        "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/capture/OneShotCaptureService.kt"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-6",
+      "title": "The relay logs hide the text",
+      "detail": "The log configuration redacts the request body, the response body, the source text, and the options.",
+      "status": "ok",
+      "components": [
+        "relay"
+      ],
+      "refs": [
+        "apps/relay/src/app.ts"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-7",
+      "title": "The demo token travels inside the release file",
+      "detail": "The token is a temporary shared gate, so anyone with the release file can call the relay until the token changes.",
+      "status": "watch",
+      "components": [
+        "app",
+        "relay"
+      ],
+      "provenance": "inferred"
+    }
+  ]
+}

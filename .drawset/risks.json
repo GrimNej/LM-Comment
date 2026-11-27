@@ -1,0 +1,43 @@
+[
+  {
+    "id": "R-1",
+    "severity": "medium",
+    "title": "A copied demo token spends the shared limit",
+    "mitigation": "The relay caps the requests per minute and per day for each token, and the token can change without a new release.",
+    "components": [
+      "relay"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-2",
+    "severity": "low",
+    "title": "The model repeats the source text",
+    "mitigation": "The relay rejects options that repeat the source and asks the model once for a repair.",
+    "components": [
+      "relay"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-3",
+    "severity": "low",
+    "title": "OCR mistakes reach the prompt",
+    "mitigation": "The learner reviews and corrects the text before the phone sends it to the relay.",
+    "components": [
+      "native"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-4",
+    "severity": "medium",
+    "title": "The relay depends on one server",
+    "mitigation": "The deployment holds only the relay, so the host can be rebuilt from the repository files.",
+    "components": [
+      "deploy",
+      "relay"
+    ],
+    "provenance": "inferred"
+  }
+]

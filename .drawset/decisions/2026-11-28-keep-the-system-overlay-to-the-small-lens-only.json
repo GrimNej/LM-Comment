@@ -1,0 +1,32 @@
+{
+  "id": "D-07",
+  "area": "Architecture",
+  "title": "Keep the system overlay to the small lens only",
+  "chose": "One compact bubble overlay and a normal activity for the rest",
+  "over": [
+    {
+      "name": "A full-screen overlay for the whole workflow",
+      "why": "The agent rules allow only the compact lens to draw over other apps."
+    }
+  ],
+  "because": "The agent rules limit the overlay to the compact lens and require the rest to run as a normal activity.",
+  "tradeoff": "The workflow leaves the lens on screen until the learner closes it.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "bubble",
+    "native"
+  ],
+  "refs": [
+    "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/bubble/BubbleOverlayService.kt"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "AGENTS.md, Only the compact bubble is a system overlay",
+    "modules/lm-comment-android/android/src/main/java/com/grimnej/lmcomment/bubble/BubbleOverlayService.kt"
+  ],
+  "needsConfirm": true
+}
