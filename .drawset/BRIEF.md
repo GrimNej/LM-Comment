@@ -1,4 +1,4 @@
-Drawset brief, LM-Comment (built 00:31, 77ea09d). Turn a post you want to answer into a short writing exercise.
+Drawset brief, LM-Comment (built 00:31, e93bb32). Turn a post you want to answer into a short writing exercise.
 Stack: ExpoJS 57, React 19, Zod 4, Groq, ESLint 9, Fastify 5, Vitest 4, asdf, Docker, pnpm, and 3 more.
 Parts: gates, app, bubble, native, relay, groq, demo, contracts, deploy. Main flows: capture a post and write a reply, prepare the phone for the demo.
 Open question Q-1: why is the model pinned to gpt-oss-120b? (3 more open)
